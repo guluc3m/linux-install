@@ -19,28 +19,9 @@ grande que el tamaño de tu memoria RAM. Si tienes 16GiB de RAM, hacerla de,
 por ejemplo 18GiB. Esta opción es opcional.
 
 
+## 1. Preparar Windows
 
-## 1. Dejar espacio para la partición de Linux
-Para instalar Linux tenemos que reducir la partición del SO (Windows/MacOS),
-y quién mejor para hacerlo que el mismísimo SO. Es más seguro que el SO haga lo
-que quiera para reducir la partición que hacerlo desde Linux y el SO se lleve
-la sorpresa de que ha encogido.
-
-1. Click derecho en el icono de Windows
-2. Selecciona "Administración de Discos"
-3. Click derecho en la partición a reducir
-4. Selecciona "Reducir Volumen..."
-5. Cambia "Tamaño del espacio que desea reducir en MB" por el tamaño que le
-quieras dejar a la partición de Linux mínimo 65536 MiB (64GiB). Y clica
-reducir. Si no puedes reducir el espacio dicha cantidad y sabes que tienes más
-de 64GiB libres (deberías tenerlo si te has leído el README `>:(`),
-defragmenta el disco.
-
-
-
-## 2. Preparar Windows
-
-### 2.1. Defragmentar el Disco
+### 1.1. Defragmentar el Disco
 ##### Windows 10
  1. Abre el explorador de archivos
  2. Ve a "Este Equipo"
@@ -59,7 +40,7 @@ defragmenta el disco.
  7. Clica en "Optimizar" e inserta tu contraseña si fuera necesario.
 
 
-### 2.2. Desactivar encripción BitLocker
+### 1.2. Desactivar encripción BitLocker
 
 Si tu ordenador tiene encripción BitLocker. Para ello, en el menú busca
 "Encripción BitLocker". Si no aparece, genial pasa al paso 3, si no continúa.
@@ -72,7 +53,7 @@ Si tu ordenador tiene encripción BitLocker. Para ello, en el menú busca
    corréctamente.
 
 
-### 2.3. Desactivar inicio rápido
+### 1.3. Desactivar inicio rápido
 Sigue los pasos para comprobar que lo tienes desactivado.
 
 #### Windows 10
@@ -99,6 +80,49 @@ Y cuando termines:
 ```cmd
 powercfg.exe /h off
 ```
+
+### 1.4. Desactivar archivo de paginación
+
+A Windows le suele gustar meter mano en casi todo el disco; el problema de esto
+es que al intentar reducir la partición del sistema, este te lo va a impedir
+porque _oh no, ahí tengo archivos guardados :D_. Uno de los más comunes es el
+archivo de paginación (SWAP para los amigos), el cual puedes encontrarlo en
+`C:\pagefile.sys`.
+
+Una vez reducida la partición, puedes volver a activarlo si lo necesitas.
+
+#### Windows 10
+
+1. Entrar el la "Configuración" > "Sistema"
+2. En las pestañas laterales, seleccionar "Configuración avanzada del sistema"
+3. En la pestaña de "Opciones avanzadas" > "Rendimiento" > "Configuración"
+4. Buscar "Memoria virtual" > "Cambiar"
+5. Desactivar la opción de "Administrar automáticamente ..."
+6. Seleccionar "Sin archivo de paginación" más abajo > "Establecer" > Aceptar
+
+#### Windows 11
+
+1. Entrar el la "Configuración" > "Sistema" > "Especificaciones del dispositivo"
+2. En los vínculos relacionados > "Configuración avanzada del sistema"
+3. Seguir los pasos a partir del 3º de Windows 10
+
+
+
+## 2. Dejar espacio para la partición de Linux
+Para instalar Linux tenemos que reducir la partición del SO (Windows/MacOS),
+y quién mejor para hacerlo que el mismísimo SO. Es más seguro que el SO haga lo
+que quiera para reducir la partición que hacerlo desde Linux y el SO se lleve
+la sorpresa de que ha encogido.
+
+1. Click derecho en el icono de Windows
+2. Selecciona "Administración de Discos"
+3. Click derecho en la partición a reducir
+4. Selecciona "Reducir Volumen..."
+5. Cambia "Tamaño del espacio que desea reducir en MB" por el tamaño que le
+quieras dejar a la partición de Linux mínimo 65536 MiB (64GiB). Y clica
+reducir. Si no puedes reducir el espacio dicha cantidad y sabes que tienes más
+de 64GiB libres (deberías tenerlo si te has leído el README `>:(`),
+defragmenta el disco.
 
 
 
