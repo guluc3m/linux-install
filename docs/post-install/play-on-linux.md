@@ -8,7 +8,8 @@ Sin embargo, antes de hacer ningún cambio a tu PC gaming, es imprescindible que
 - [Compatibilidad de los anticheats y sus correspondientes juegos (Are we anticheat yet?)](https://areweanticheatyet.com/)
 - [Instalador automático de juegos a través de Lutris](https://lutris.net/games)
 
-
+!!! note
+    A 2 de diciembre de 2026, Epic Games ha sacado en beta el [soporte para kernels de Linux firmados](https://wiki.cachyos.org/configuration/easy_anti_cheat/), lo cual permitirá a los mantenedores de las principales distribuciones firmar los paquetes, y permitir que el anticheat se asegure de que el código que se ejecuta en el sistema es seguro, sin tener que arrancar con módulos de kernel proprietarios que permitan ver todo lo que hace el usuario (Véase Vanguard).
 
 ## Preparación
 Para obtener una experiencia _gaming_ semejante a la de Windows, lo único que hay que hacer es descargar unas aplicaciones que permiten instalar cualquier videojuego que puedas desear. Para los juegos de Steam, hay una versión nativa de la aplicación para las _distros_ de Linux más populares.  
@@ -102,6 +103,18 @@ sudo pacman -Syu lutris
 sudo dnf install lutris
 ```
 
+### Instalación de un kernel firmado
+
+Como bien está mencionado en el inicio de la guía, EAC ahora soporta el uso de kernels firmados para correr nativamente juegos que dependen de un Anti Cheat para funcionar. La diferencia con Windows, es que en vez de ejecutarse al arranque dentro del kernel con los problemas que ello conlleva (Código de un tercero, que tiene el poder de hacer cualquier cosa en el equipo), este se asegura en confiar en el kernel y los módulos usando sus firmas para comprobar que ningún código de terceros pueda intervenir con el funcionamiento normal del anticheat que este no pueda ver.
+
+No hay una checklist específica que se pueda seguir actualmente, a parte de la guía de [CachyOS](https://wiki.cachyos.org/configuration/easy_anti_cheat/), que requiere de:
+
+- Secure Boot activado
+- Módulo TPM2.0 en el equipo
+- El kernel firmado instalado
+- Drivers gráficos firmados (especificamente mencionado por NVIDIA)
+
+Para el resto de distribuciones, conviene mirar su documentación.
 
 ## Ajustes
 Ante cualquier problema con el que puedas encontrar, [ArchWiki](https://wiki.archlinux.org/title/Main_page) es tu navaja suiza. Gracias a la gran cantidad de contribuidores han conseguido lograr una guía para todo lo que te pueda ocurrir. Es por ello que la gran mayoría de soluciones están presentes ahí.
